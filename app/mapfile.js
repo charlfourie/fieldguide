@@ -13,6 +13,8 @@ export const STREETS = {
   light: 'https://tiles.openfreemap.org/styles/bright',
   dark: 'https://tiles.openfreemap.org/styles/dark',
 };
+// Where the setup page keeps its draft in the browser. All sites of one GitHub account share that storage, so the folder is part of the name.
+export const DRAFT = `fieldguide.setup:${new URL('..', import.meta.url).pathname}`;
 export const FEATURES = ['hours', 'tags', 'guides', 'saved', 'suggestions'];
 
 const text = (value, fallback = '') => (typeof value === 'string' || typeof value === 'number' ? String(value).trim() : fallback);

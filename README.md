@@ -38,8 +38,9 @@ You don't need to write code. If you like to, all of it is here to change.
 - A setup page with a live preview, so that you can see what you are making
 - Your own name, colours, logo, categories and words
 - Places from a spreadsheet, or added with a click on the map
+- Publishing from the setup page, with one click once you are connected
 - One file that holds your whole map, so you can move it, copy it or keep a backup
-- No server, database, account or key to look after
+- No server or database to look after
 
 ## See it in action
 
@@ -88,17 +89,25 @@ Go through the steps on the left. To begin with nothing, choose **Start with an 
 | Places | Click on the map, or bring in a spreadsheet |
 | Guides | Write articles with a list of places. You can skip this too |
 | Options | Turn parts on or off, and set the time zone and holidays |
-| Finish | Check the map and download it |
+| Finish | Check the map and publish it |
 
-Nothing you type is sent anywhere. Your draft stays in your browser until you download it.
+Your draft stays in your browser until you publish it.
 
 ### 4. Put it online
 
-1. Choose **Download map file**. You get a file called `map.json`.
-2. In your copy on GitHub, choose **Add file**, then **Upload files**.
-3. Drop in `map.json`, then choose **Commit changes**.
+Choose **Publish** at the top of the setup page. The first time, you connect the page to your copy with an access token, which is a kind of password that works for this one repository only:
 
-Your map changes about a minute later.
+1. Check that **Your copy on GitHub** has the right name.
+2. Choose **Open the page for a new token**. GitHub opens with most of the form filled in.
+3. Under **Repository access**, choose **Only select repositories** and pick your copy. The permission **Contents** should say **Read and write**.
+4. Choose **Generate token**, copy it, and paste it in the setup page.
+5. Choose **Publish**.
+
+Your map changes about a minute later, and the setup page tells you when. From then on, **Publish** is all you need.
+
+The token goes only to GitHub. If you stay connected, it is kept in your browser, where your other `YOUR-NAME.github.io` pages could read it too. Never paste it on someone else's copy of Field Guide. It works for a year, and you can delete it earlier in your [GitHub settings](https://github.com/settings/personal-access-tokens).
+
+**Without a token:** under **Do it by hand instead**, choose **Download map file**. In your copy on GitHub, choose **Add file**, then **Upload files**, drop in `map.json`, and choose **Commit changes**.
 
 ### Bringing in a spreadsheet
 
@@ -113,7 +122,9 @@ Only the name, latitude and longitude are needed. In most online maps, a right-c
 
 ## Keep it up to date
 
-Open the setup page of your copy, choose **Open a map file**, and pick your latest `map.json`. Make your changes, download the file, and upload it to GitHub again. GitHub keeps every earlier version.
+Open the setup page of your copy, make your changes, and choose **Publish**. GitHub keeps every earlier version.
+
+You can do this from more than one device, or with someone else. If the map on GitHub was changed in the meantime, the setup page asks which one to keep before it publishes anything.
 
 When someone suggests a place, you get an email or a GitHub issue. Nothing goes on the map until you add it.
 
@@ -159,8 +170,11 @@ tests/          Checks, run with npm test
 **My map shows "The map could not load".**
 There is probably a mistake in `map.json`, or it has another name. Open the file on the setup page to check it.
 
-**I uploaded a new file, but I still see the old map.**
+**I published my map, but I still see the old map.**
 Wait a minute or two and reload. The **Actions** tab of your copy shows whether GitHub is still working on it.
+
+**The setup page says that my token isn't accepted, or may not change the repository.**
+The token has expired, or it was made for another repository. Choose **Disconnect** if you see it, then make a new token with the steps under [Put it online](#4-put-it-online).
 
 **A place is missing.**
 It needs a name, a latitude and a longitude. Check that the two numbers aren't swapped.
