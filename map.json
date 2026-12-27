@@ -2,7 +2,7 @@
   "name": "Paper Trail",
   "tagline": "Bookshops worth a detour in Bath",
   "notice": "This is a sample map. The shops are made up.",
-  "about": "Paper Trail is one of the two sample maps that come with Field Guide. Its bookshops, hours and guides are invented, so please don’t go looking for them.\n\n## Make your own\n\nThe [readme](https://github.com/charlfourie/fieldguide#set-up-your-own-map) shows how to copy Field Guide. Then open its setup page, change the name, colours and places, and download your own map file.",
+  "about": "Paper Trail is one of the two sample maps that come with Field Guide. Its bookshops, hours and guides are invented, so please don’t go looking for them.\n\n## Make your own\n\nThe [readme](https://github.com/charlfourie/fieldguide#set-up-your-own-map) shows how to copy Field Guide. Then open its setup page, change the name, colours and places, and publish your own map.",
   "contact": "hello@example.com",
   "words": {
     "place": "bookshop",

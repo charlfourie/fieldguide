@@ -1,5 +1,5 @@
 // The map app: loads a map file, shows its places on the map and in the panel, and follows the address (#/place/…).
-import { readMap, FONTS, slug } from './mapfile.js';
+import { readMap, DRAFT, FONTS, slug } from './mapfile.js';
 import { icon } from './icons.js';
 import { escape, formatText } from './html.js';
 import { openNow, comingDays, hoursLines, isOpenOn } from './hours.js';
@@ -22,7 +22,7 @@ let showFilters = false;
 // ---------- loading ----------
 
 async function loadMapFile() {
-  if (isPreview) return JSON.parse(localStorage.getItem('fieldguide.setup') ?? '{}');
+  if (isPreview) return JSON.parse(localStorage.getItem(DRAFT) ?? '{}');
   // ?map=examples/night-bites.json shows another map from this same site.
   const wanted = params.get('map') ?? '';
   const file = /^[\w-]+(\/[\w-]+)*\.json$/.test(wanted) ? wanted : 'map.json';

@@ -1,14 +1,16 @@
-// The setup page: fills in a map file step by step, shows it beside the form, and downloads it at the end.
-// Nothing is sent anywhere. The draft stays in this browser until it is downloaded.
-import { readMap, FEATURES, FONTS, STREETS, slug, isTimezone, isPoint } from './mapfile.js';
+// The setup page: fills in a map file step by step, shows it beside the form, and publishes or downloads it at the end.
+// The draft stays in this browser until then.
+import { readMap, DRAFT, FEATURES, FONTS, STREETS, slug, isTimezone, isPoint } from './mapfile.js';
 import { CATEGORY_ICONS, icon } from './icons.js';
 import { DAYS, DAY_NAMES, parseDay, dayText } from './hours.js';
 import { escape } from './html.js';
 import { placesFromCsv, placesToCsv } from './spreadsheet.js';
 import { boxAround } from './search.js';
+import { publish, repoName, repoOfSite, tokenPage, fingerprint, PublishError } from './publish.js';
 
 const $ = (id) => document.getElementById(id);
-const DRAFT = 'fieldguide.setup';
+const BASE = `${DRAFT}#base`;
+const GITHUB = `${DRAFT}#github`;
 const COLORS = ['#1f6f8b', '#a3431f', '#6b3fa0', '#7a5a00', '#1f5c4d', '#a61e6b', '#1668b5', '#b42318'];
 const STEPS = { words: 'Name and words', look: 'Look', categories: 'Categories', areas: 'Areas', places: 'Places', guides: 'Guides', options: 'Options', finish: 'Finish' };
 const ON_MAP = ['areas', 'places'];
@@ -18,6 +20,9 @@ let step = 'words';
 let editing = null; // Which place or guide is open, by its place in the list.
 let notes = []; // What was wrong with a file that was just opened.
 let editMap = null;
+let base = { sha: null, clean: false, at: 0 }; // The published file that the draft came from, whether the draft still equals it, and when it was published from here.
+let github = { repo: '', token: '', keep: true };
+let publishing = { state: '' }; // '', busy, waiting, live, slow, same, changed or failed
 
 // ---------- the draft ----------
 
@@ -29,15 +34,19 @@ let undoField = null; // Typing in one field counts as one change.
 function remember(field = null) { // Call before changing the draft.
   if (field && field === undoField) return;
   undoField = field;
-  past.push(JSON.stringify(draft));
+  past.push({ draft: JSON.stringify(draft), base });
   if (past.length > 50) past.shift();
   $('undo').disabled = false;
 }
+function keepBase() { try { localStorage.setItem(BASE, JSON.stringify(base)); } catch {} }
 function changed() {
+  base = { ...base, clean: false };
+  keepBase();
+  if (publishing.state !== 'busy') publishing = { state: '' };
   try {
     localStorage.setItem(DRAFT, JSON.stringify(output()));
     $('saved').textContent = 'Draft kept in this browser';
-  } catch { $('saved').textContent = 'The draft is too big to keep in this browser. Download it before you leave.'; }
+  } catch { $('saved').textContent = 'The draft is too big to keep in this browser. Publish or download it before you leave.'; }
   clearTimeout(previewTimer);
   previewTimer = setTimeout(showPreview, 500);
   drawOnMap();
@@ -57,6 +66,7 @@ function output() {
   file.guides = file.guides.map(tidy);
   return tidy(file);
 }
+const fileText = () => `${JSON.stringify(output(), null, 2)}\n`;
 function open(raw) {
   const { map, problems } = readMap(raw);
   draft = map;
@@ -130,13 +140,41 @@ const forms = {
     const { problems } = readMap(output());
     const hints = [!draft.places.length && 'There are no places on the map yet.', draft.features.suggestions && !draft.contact && !draft.suggestions.github && 'Suggestions are on, but there is no email address or repository to send them to, so visitors won’t see them.'].filter(Boolean);
     return `<h1>Finish</h1>${problems.length || hints.length ? warning([...problems, ...hints]) : '<div class="tip">Everything looks right.</div>'}
-      ${button('download', 'Download map file', '', 'button')}
       <h2>Put it online</h2>
-      <ol><li>Open your copy of Field Guide on GitHub.</li><li>Choose <b>Add file</b>, then <b>Upload files</b>.</li><li>Drop in <b>map.json</b>. It has to have exactly that name.</li><li>Choose <b>Commit changes</b>. Your map changes about a minute later.</li></ol>
+      ${publishForm()}
+      <details class="tip"><summary>Do it by hand instead</summary>
+        <p>${button('download', 'Download map file')}</p>
+        <ol><li>Open your copy of Field Guide on GitHub.</li><li>Choose <b>Add file</b>, then <b>Upload files</b>.</li><li>Drop in <b>map.json</b>. It has to have exactly that name.</li><li>Choose <b>Commit changes</b>. Your map changes about a minute later.</li></ol></details>
       <p class="dim">First time? The <a href="https://github.com/charlfourie/fieldguide#set-up-your-own-map" target="_blank" rel="noopener">readme</a> shows how to make your copy and turn on its web page.</p>`;
   },
 };
 const warning = (list) => `<div class="warn"><ul>${list.slice(0, 12).map((text) => `<li>${escape(text)}</li>`).join('')}</ul>${list.length > 12 ? `<p>And ${list.length - 12} more.</p>` : ''}</div>`;
+
+function publishForm() {
+  const repo = repoName(github.repo);
+  const busy = publishing.state === 'busy';
+  const publishButton = `<button type="button" class="button" data-do="publish"${busy ? ' disabled' : ''}>${busy ? 'Publishing…' : 'Publish'}</button>`;
+  const link = (path, label) => `<a href="https://github.com/${escape(repo)}${path}" target="_blank" rel="noopener">${label}</a>`;
+  const news = {
+    waiting: () => '<div class="tip">Published. Your map changes in about a minute. This page tells you when it does.</div>',
+    elsewhere: () => `<div class="tip">Published to ${link('', escape(repo))}. The map there changes in about a minute.</div>`,
+    live: () => '<div class="tip">Your new map is online. <a href="./" target="_blank">Open it</a></div>',
+    slow: () => `<div class="warn">Published, but the web page has not changed yet. ${link('/actions', 'See what GitHub is doing')}, and check that Pages is turned on in the settings of the repository.</div>`,
+    same: () => '<div class="tip">This map is already on GitHub, so there is nothing to publish.</div>',
+    failed: () => `<div class="warn">${escape(publishing.message)}</div>`,
+    changed: () => `<div class="warn"><p>The map on GitHub is not the one this draft started from. Someone may have changed it, or you did on another device. Nothing is published yet.</p>
+      <div class="pills">${button('takepublished', 'Open the one on GitHub')}${button('replacepublished', 'Replace it with this draft')}</div>
+      <p class="dim small">GitHub keeps earlier versions, so you can go back.</p></div>`,
+  }[publishing.state]?.() ?? '';
+  if (github.connected) return `<p>Publishes to ${link('', escape(repo))}.</p><div class="pills">${publishButton}${button('disconnect', 'Disconnect')}</div><div role="status">${news}</div>`;
+  return `<p class="dim">Connect to your copy on GitHub once. After that, publishing is one click.</p>
+    <label>Your copy on GitHub<input id="repo" value="${escape(github.repo)}" placeholder="yourname/my-map" autocapitalize="off" spellcheck="false"></label>
+    <div><strong>Access token</strong><p class="dim small">A token lets this page save the map for you. On GitHub:</p>
+      <ol class="small"><li><a id="tokenpage" href="${escape(tokenPage(repo))}" target="_blank" rel="noopener">Open the page for a new token</a>. Most of it is filled in.</li><li>Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick your copy.</li><li>Choose <b>Generate token</b>, copy it and paste it here.</li></ol></div>
+    <label>Paste the token<input id="token" type="password" value="${escape(github.token)}" autocomplete="off" placeholder="github_pat_…"><small>It is sent only to GitHub. Only paste it on your own copy of Field Guide, never on someone else’s.</small></label>
+    <label class="check"><input type="checkbox" id="keeptoken"${github.keep ? ' checked' : ''}><span>Stay connected in this browser<small>Untick this on a shared computer</small></span></label>
+    ${publishButton}<div role="status">${news}</div>`;
+}
 
 function placeForm(i) {
   const p = draft.places[i];
@@ -268,11 +306,70 @@ function download(name, content, type) {
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
 }
+
+// ---------- publishing ----------
+
+function keepGithub() {
+  const { repo, token, keep, connected } = github;
+  try {
+    localStorage.removeItem(GITHUB);
+    sessionStorage.removeItem(GITHUB);
+    if (connected) (keep ? localStorage : sessionStorage).setItem(GITHUB, JSON.stringify({ repo, token, keep, connected }));
+  } catch {}
+}
+function showPublishing(state, more = {}) {
+  publishing = { state, ...more };
+  if (step === 'finish') draw({ keepScroll: true });
+}
+async function publishDraft(over = base.sha) {
+  if (publishing.state === 'busy') return;
+  const repo = repoName(github.repo);
+  if (!repo) { showPublishing('failed', { message: 'Fill in your copy on GitHub first, such as yourname/my-map.' }); return; }
+  if (!github.token) { showPublishing('failed', { message: 'Paste an access token first.' }); return; }
+  showPublishing('busy');
+  const text = fileText();
+  try {
+    const answer = await publish({ repo, token: github.token, text, base: over });
+    if (answer.result === 'changed') { showPublishing('changed', answer); return; }
+    base = { sha: answer.sha, clean: fileText() === text, at: Date.now() };
+    for (const entry of past) entry.base = { ...base, clean: false };
+    keepBase();
+    github = { ...github, repo, connected: true };
+    keepGithub();
+    if (answer.result === 'same') { showPublishing('same'); return; }
+    const here = repoOfSite(location.href);
+    const local = ['localhost', '127.0.0.1'].includes(location.hostname);
+    if (local || (here && here.toLowerCase() !== repo.toLowerCase())) { showPublishing('elsewhere'); return; }
+    showPublishing('waiting');
+    waitUntilLive(publishing, answer.sha);
+  } catch (error) {
+    if (!(error instanceof PublishError)) console.error(error);
+    showPublishing('failed', { message: error instanceof PublishError ? error.message : 'Something went wrong, so the map is not published. You can still do it by hand.' });
+  }
+}
+// Looks at the web page every 10 seconds, for 5 minutes, or until something else happens on this page.
+async function waitUntilLive(round, sha) {
+  for (let i = 0; i < 30; i++) {
+    await new Promise((done) => { setTimeout(done, 10_000); });
+    if (publishing !== round) return;
+    const live = await publishedFile().catch(() => null);
+    if (publishing !== round) return;
+    if (live?.sha === sha) { showPublishing('live'); return; }
+  }
+  showPublishing('slow');
+}
+async function publishedFile() {
+  const answer = await fetch('map.json', { cache: 'no-cache' });
+  if (!answer.ok) throw new Error(`map.json could not be loaded (${answer.status}).`);
+  const bytes = await answer.arrayBuffer();
+  return { raw: JSON.parse(new TextDecoder().decode(bytes)), sha: await fingerprint(bytes).catch(() => null) };
+}
+
 const drop = (list) => (i) => { remember(); draft[list].splice(Number(i), 1); editing = null; redraw(); };
 
 const actions = {
   step(id) { step = id; editing = null; notes = []; draw(); $('form').focus({ preventScroll: true }); },
-  undo() { if (!past.length) return; draft = JSON.parse(past.pop()); $('undo').disabled = !past.length; editing = null; redraw(); },
+  undo() { if (!past.length) return; const last = past.pop(); draft = JSON.parse(last.draft); base = last.base; $('undo').disabled = !past.length; editing = null; redraw(); },
   close() { editing = null; draw(); drawOnMap(); },
   empty() { remember(); open(EMPTY); redraw(); toast('This is an empty map. Undo brings the last one back.'); },
   nologo() { remember(); draft.look.logo = ''; redraw(); },
@@ -302,13 +399,26 @@ const actions = {
   addguide() { remember(); draft.guides.push({ id: newId('new-guide', draft.guides), title: 'New guide', summary: '', text: '', photo: '', places: [] }); editing = draft.guides.length - 1; redraw(); },
   editguide(i) { editing = Number(i); draw(); },
   dropguide: drop('guides'),
-  download() { download('map.json', `${JSON.stringify(output(), null, 2)}\n`, 'application/json'); toast('map.json is in your downloads.'); },
+  download() { download('map.json', fileText(), 'application/json'); toast('map.json is in your downloads.'); },
+  publish() { publishDraft(); },
+  replacepublished() { publishDraft(publishing.sha); },
+  takepublished() {
+    let raw;
+    const { sha, text } = publishing;
+    try { raw = JSON.parse(text); } catch { toast('The file on GitHub has a mistake in it, so it can’t be opened.'); return; }
+    remember(); open(raw);
+    base = { sha, clean: false, at: 0 };
+    redraw(); toast('This is the map from GitHub. Undo brings your draft back.');
+  },
+  disconnect() { github = { ...github, token: '', connected: false }; keepGithub(); showPublishing(''); toast('This browser has forgotten the token. You can delete it on GitHub too.'); },
 };
 
 const files = {
   async openfile(file) {
-    const raw = JSON.parse(await file.text());
-    remember(); open(raw); redraw(); toast(`${draft.name} is open.`);
+    const bytes = await file.arrayBuffer();
+    const raw = JSON.parse(new TextDecoder().decode(bytes));
+    const sha = await fingerprint(bytes).catch(() => null);
+    remember(); open(raw); base = { sha, clean: false, at: 0 }; redraw(); toast(`${draft.name} is open.`);
   },
   async csv(file) {
     const found = placesFromCsv(await file.text(), draft.categories);
@@ -363,6 +473,12 @@ document.addEventListener('input', ({ target }) => {
     guide.places = target.checked ? [...guide.places, inguide] : guide.places.filter((id) => id !== inguide);
   } else if (target.id === 'tags') { remember('tags'); draft.places[editing].tags = [...new Set(target.value.split(',').map((t) => t.trim()).filter(Boolean))]; }
   else if (target.id === 'holidays') { remember('holidays'); draft.holidays = target.value.split(/\s+/).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)); }
+  else if (target.id === 'repo') {
+    github.repo = target.value;
+    $('tokenpage').href = tokenPage(repoName(target.value));
+    return;
+  } else if (target.id === 'token') { github.token = target.value.trim(); return; }
+  else if (target.id === 'keeptoken') { github.keep = target.checked; return; }
   else return;
   changed();
 });
@@ -373,16 +489,29 @@ document.addEventListener('change', async ({ target }) => {
   target.value = '';
 });
 
+const stored = (key, place = localStorage) => { try { return JSON.parse(place.getItem(key)); } catch { return null; } };
+
 async function start() {
-  let raw = null;
-  try { raw = JSON.parse(localStorage.getItem(DRAFT)); } catch {}
-  if (raw) $('saved').textContent = 'Went on with the draft in this browser';
-  else {
-    try { raw = await (await fetch('map.json', { cache: 'no-cache' })).json(); } catch { raw = EMPTY; }
-  }
+  // Before each copy had a draft of its own, there was one for all of them. The first copy that is opened takes it.
+  const old = stored('fieldguide.setup');
+  if (old && !stored(DRAFT)) try { localStorage.setItem(DRAFT, JSON.stringify(old)); } catch {}
+  localStorage.removeItem('fieldguide.setup');
+
+  github = { ...github, repo: repoOfSite(location.href) ?? '', ...(stored(GITHUB) ?? stored(GITHUB, sessionStorage)) };
+  let raw = stored(DRAFT);
+  base = stored(BASE) ?? base;
+  // A draft without changes gives way to a newer map. Just after publishing the web page is still behind, so then the draft stays.
+  const replaceable = !raw || (base.clean && Date.now() - base.at > 15 * 60_000);
+  const published = replaceable ? await publishedFile().catch(() => null) : null;
+  const fresh = !raw || (published && published.sha !== base.sha);
+  if (fresh) {
+    raw = published?.raw ?? EMPTY;
+    base = { sha: published?.sha ?? null, clean: true, at: 0 };
+  } else $('saved').textContent = 'Went on with the draft in this browser';
   if (!isTimezone(raw.timezone)) raw.timezone = EMPTY.timezone;
   open(raw);
-  localStorage.setItem(DRAFT, JSON.stringify(output()));
+  try { localStorage.setItem(DRAFT, JSON.stringify(output())); } catch {}
+  keepBase();
   draw();
   showPreview();
 }

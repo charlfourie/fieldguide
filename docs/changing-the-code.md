@@ -27,6 +27,7 @@ npm test
 | `app/html.js` | Makes text safe to show, and formats it |
 | `app/icons.js` | The icons |
 | `setup.html`, `app/setup.js`, `app/setup.css` | The setup page |
+| `app/publish.js` | Saves the map file to GitHub from the setup page |
 | `app/spreadsheet.js` | Reads and writes CSV |
 | `examples/` | A second sample map |
 | `app/vendor/` | MapLibre, as published |

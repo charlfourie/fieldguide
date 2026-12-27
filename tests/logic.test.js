@@ -6,6 +6,7 @@ import { readMap } from '../app/mapfile.js';
 import { findPlaces, distance, groupPins } from '../app/search.js';
 import { parseCsv, placesFromCsv, placesToCsv } from '../app/spreadsheet.js';
 import { formatText } from '../app/html.js';
+import { publish, repoName, repoOfSite, tokenPage, fingerprint } from '../app/publish.js';
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../${file}`, import.meta.url), 'utf8'));
 const lisbon = { timezone: 'Europe/Lisbon' };
@@ -111,4 +112,51 @@ test('text from a map file can’t add HTML', () => {
   assert.equal(formatText('<img src=x onerror=alert(1)>\n\n[x](javascript:alert)'), '<p>&#60;img src=x onerror=alert(1)&#62;</p><p>[x](javascript:alert)</p>');
   assert.equal(formatText('## Hi\n- a\n- **b**'), '<h2>Hi</h2><ul><li>a</li><li><strong>b</strong></li></ul>');
   assert.ok(!formatText('[a](https://x.example/"onclick="alert(1))').includes('"onclick'));
+});
+
+test('publishing: names of repositories and the token page', () => {
+  for (const text of ['ann/my-map', ' https://github.com/ann/my-map.git ', 'github.com/ann/my-map/tree/main']) assert.equal(repoName(text), 'ann/my-map');
+  for (const text of ['', 'my-map', 'ann/', 'ann/..', 'https://example.com/ann/my-map', 'ann/my map']) assert.equal(repoName(text), null);
+  assert.equal(repoOfSite('https://ann.github.io/my-map/setup.html'), 'ann/my-map');
+  assert.equal(repoOfSite('https://ann.github.io/setup.html'), 'ann/ann.github.io');
+  assert.equal(repoOfSite('https://maps.example.com/setup.html'), null);
+  const page = new URL(tokenPage('ann/my-map'));
+  assert.equal(page.searchParams.get('target_name'), 'ann');
+  assert.equal(page.searchParams.get('contents'), 'write');
+  assert.equal(new URL(tokenPage(null)).searchParams.has('target_name'), false);
+});
+
+test('publishing: saves the map, but not over a map it does not know', async (t) => {
+  const bytes = (text) => new TextEncoder().encode(text);
+  assert.equal(await fingerprint(bytes('hello\n')), 'ce013625030ba8dba906f756967f9e9ca394464a'); // As git hash-object gives it.
+  const site = { text: 'old', refuse: 0, saves: [] };
+  t.mock.method(globalThis, 'fetch', async (address, { method = 'GET', headers, body }) => {
+    assert.ok(address.startsWith('https://api.github.com/repos/ann/my-map'));
+    assert.equal(headers.authorization, 'Bearer github_pat_1');
+    if (method === 'PUT') {
+      if (site.refuse) return new Response('{}', { status: site.refuse });
+      const save = JSON.parse(body);
+      site.saves.push(save);
+      site.text = Buffer.from(save.content, 'base64').toString();
+      return new Response('{}');
+    }
+    if (address.includes('/contents/')) return site.text === null ? new Response('{}', { status: 404 }) : new Response(site.text);
+    return Response.json({ full_name: 'ann/my-map', default_branch: 'main' });
+  });
+  const send = (text, base) => publish({ repo: 'ann/my-map', token: 'github_pat_1', text, base });
+  const old = await fingerprint(bytes('old'));
+
+  assert.deepEqual(await send('new', null), { result: 'changed', sha: old, text: 'old' });
+  assert.equal(site.saves.length, 0);
+  const saved = await send('Café 🍰', old);
+  assert.equal(saved.result, 'published');
+  assert.equal(site.text, 'Café 🍰');
+  assert.equal(site.saves[0].sha, old);
+  assert.equal(site.saves[0].branch, 'main');
+  assert.equal((await send('Café 🍰', null)).result, 'same');
+  site.text = null; // No map file yet.
+  assert.equal((await send('first', null)).result, 'published');
+  site.refuse = 403;
+  await assert.rejects(send('next', await fingerprint(bytes('first'))), /may not change the repository/);
+  await assert.rejects(publish({ repo: 'ann/my-map', token: 'two words', text: '', base: null }), /does not look like/);
 });
