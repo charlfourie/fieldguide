@@ -18,6 +18,7 @@ You don't need to write code. If you like to, all of it is here to change.
 - [Good to know](#good-to-know)
 - [Questions](#questions)
 - [What comes next](#what-comes-next)
+- [Licence](#licence)
 - [Credits](#credits)
 
 ## What you get
@@ -173,6 +174,10 @@ Yes. GitHub explains how under [custom domains](https://docs.github.com/en/pages
 ## What comes next
 
 A full version is planned for people who run their own server. It adds reviews, photos, suggestions that wait for approval, and an admin page. It will use the same map file, so a basic map can grow into it.
+
+## Licence
+
+Field Guide is under the [MIT licence](LICENSE). You may use it, change it, share it and sell what you make with it, as long as the licence text stays with the code.
 
 ## Credits
 
