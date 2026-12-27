@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Set up your map | Field Guide</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app/vendor/maplibre-gl.css">
+<link rel="stylesheet" href="app/style.css">
+<link rel="stylesheet" href="app/setup.css">
+<script type="module" src="app/setup.js"></script>
+</head>
+<body class="setup">
+<header id="head">
+  <a href="./">Field Guide</a>
+  <span class="grow" id="saved" role="status"></span>
+  <button class="pill" data-do="undo" id="undo" disabled>Undo</button>
+  <button class="button" data-do="download">Download map file</button>
+</header>
+<nav id="steps" aria-label="Steps"></nav>
+<main id="form" tabindex="-1"></main>
+<aside id="side">
+  <iframe id="preview" title="Preview of your map"></iframe>
+  <div id="editmap" hidden></div>
+</aside>
+<div id="toast" role="status"></div>
+<noscript>The setup page needs JavaScript.</noscript>
+</body>
+</html>

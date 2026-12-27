@@ -1,0 +1,329 @@
+{
+  "name": "Paper Trail",
+  "tagline": "Bookshops worth a detour in Bath",
+  "notice": "This is a sample map. The shops are made up.",
+  "about": "Paper Trail is one of the two sample maps that come with Field Guide. Its bookshops, hours and guides are invented, so please don’t go looking for them.\n\n## Make your own\n\nThe [readme](https://github.com/charlfourie/fieldguide#set-up-your-own-map) shows how to copy Field Guide. Then open its setup page, change the name, colours and places, and download your own map file.",
+  "contact": "hello@example.com",
+  "words": {
+    "place": "bookshop",
+    "places": "bookshops"
+  },
+  "look": {
+    "color": "#1f5c4d",
+    "font": "serif"
+  },
+  "timezone": "Europe/London",
+  "holidays": ["2027-01-01", "2027-03-26", "2027-03-29", "2027-05-03", "2027-05-31", "2027-08-30", "2027-12-25"],
+  "categories": [
+    {
+      "id": "new",
+      "name": "New books",
+      "plural": "New books",
+      "icon": "book-open",
+      "color": "#1f6f8b"
+    },
+    {
+      "id": "used",
+      "name": "Secondhand",
+      "plural": "Secondhand",
+      "icon": "library",
+      "color": "#a3431f"
+    },
+    {
+      "id": "rare",
+      "name": "Rare and antique",
+      "plural": "Rare",
+      "icon": "landmark",
+      "color": "#6b3fa0"
+    },
+    {
+      "id": "cafe",
+      "name": "Book café",
+      "plural": "Cafés",
+      "icon": "coffee",
+      "color": "#7a5a00"
+    }
+  ],
+  "areas": [
+    {
+      "id": "centre",
+      "name": "City centre",
+      "box": [-2.368, 51.3775, -2.3545, 51.3865]
+    },
+    {
+      "id": "walcot",
+      "name": "Walcot",
+      "box": [-2.3625, 51.3865, -2.348, 51.396]
+    },
+    {
+      "id": "south",
+      "name": "South of the river",
+      "box": [-2.375, 51.366, -2.345, 51.3775]
+    }
+  ],
+  "places": [
+    {
+      "id": "the-folded-corner",
+      "name": "The Folded Corner",
+      "category": "new",
+      "lat": 51.3839,
+      "lng": -2.3617,
+      "address": "Milsom Street",
+      "tags": ["Fiction", "Children", "Events"],
+      "hours": {
+        "mon": [["09:30", "17:30"]],
+        "tue": [["09:30", "17:30"]],
+        "wed": [["09:30", "17:30"]],
+        "thu": [["09:30", "17:30"]],
+        "fri": [["09:30", "17:30"]],
+        "sat": [["09:30", "17:30"]],
+        "sun": [["11:00", "16:00"]]
+      },
+      "about": "Three small floors of new fiction, with a reading corner for children under the stairs."
+    },
+    {
+      "id": "marrow-quill",
+      "name": "Marrow & Quill",
+      "category": "rare",
+      "lat": 51.3856,
+      "lng": -2.364,
+      "address": "Bartlett Street",
+      "tags": ["Maps and prints", "First editions"],
+      "hours": {
+        "mon": [],
+        "tue": [["10:00", "13:00"], ["14:00", "17:30"]],
+        "wed": [["10:00", "13:00"], ["14:00", "17:30"]],
+        "thu": [["10:00", "13:00"], ["14:00", "17:30"]],
+        "fri": [["10:00", "13:00"], ["14:00", "17:30"]],
+        "sat": [["10:00", "16:00"]],
+        "sun": []
+      },
+      "about": "First editions, old maps and a very patient cat."
+    },
+    {
+      "id": "second-chapter",
+      "name": "Second Chapter",
+      "category": "used",
+      "lat": 51.3819,
+      "lng": -2.3572,
+      "address": "Pulteney Bridge",
+      "tags": ["Fiction", "Travel", "Bargains"],
+      "hours": {
+        "mon": [["09:30", "17:30"]],
+        "tue": [["09:30", "17:30"]],
+        "wed": [["09:30", "17:30"]],
+        "thu": [["09:30", "17:30"]],
+        "fri": [["09:30", "17:30"]],
+        "sat": [["09:30", "17:30"]],
+        "sun": []
+      },
+      "about": "Secondhand paperbacks, sorted by mood instead of by author."
+    },
+    {
+      "id": "kettle-spine",
+      "name": "Kettle & Spine",
+      "category": "cafe",
+      "lat": 51.3806,
+      "lng": -2.3605,
+      "address": "Abbey Churchyard",
+      "tags": ["Coffee", "Children"],
+      "hours": {
+        "mon": [["08:00", "18:00"]],
+        "tue": [["08:00", "18:00"]],
+        "wed": [["08:00", "18:00"]],
+        "thu": [["08:00", "18:00"]],
+        "fri": [["08:00", "18:00"]],
+        "sat": [["08:00", "18:00"]],
+        "sun": [["09:00", "17:00"]]
+      },
+      "about": "Good coffee and shelves you may read from while you drink it."
+    },
+    {
+      "id": "upstairs-at-number-nine",
+      "name": "Upstairs at Number Nine",
+      "category": "used",
+      "lat": 51.3829,
+      "lng": -2.3631,
+      "address": "Queen Street",
+      "tags": ["Poetry", "Bargains"],
+      "hours": {
+        "mon": [],
+        "tue": [],
+        "wed": [],
+        "thu": [["10:00", "13:00"], ["14:00", "17:30"]],
+        "fri": [["10:00", "13:00"], ["14:00", "17:30"]],
+        "sat": [["09:30", "17:30"]],
+        "sun": []
+      },
+      "about": "Ring the bell. Poetry in the front room, everything else in the back."
+    },
+    {
+      "id": "north-light-books",
+      "name": "North Light Books",
+      "category": "new",
+      "lat": 51.3849,
+      "lng": -2.3608,
+      "address": "Broad Street",
+      "tags": ["Art and design", "Events"],
+      "hours": {
+        "mon": [["09:30", "17:30"]],
+        "tue": [["09:30", "17:30"]],
+        "wed": [["09:30", "17:30"]],
+        "thu": [["09:30", "17:30"]],
+        "fri": [["09:30", "17:30"]],
+        "sat": [["09:30", "17:30"]],
+        "sun": []
+      },
+      "about": "Art, design and photography books."
+    },
+    {
+      "id": "the-inkwell-rooms",
+      "name": "The Inkwell Rooms",
+      "category": "rare",
+      "lat": 51.3812,
+      "lng": -2.3638,
+      "address": "Westgate Street",
+      "tags": ["First editions"],
+      "hours": {
+        "mon": [],
+        "tue": [],
+        "wed": [["10:00", "13:00"], ["14:00", "17:30"]],
+        "thu": [["10:00", "13:00"], ["14:00", "17:30"]],
+        "fri": [["10:00", "13:00"], ["14:00", "17:30"]],
+        "sat": [],
+        "sun": []
+      },
+      "about": "By appointment on other days."
+    },
+    {
+      "id": "harbour-paperbacks",
+      "name": "Harbour Paperbacks",
+      "category": "used",
+      "lat": 51.3786,
+      "lng": -2.359,
+      "address": "Southgate",
+      "tags": ["Crime", "Fiction", "Bargains"],
+      "hours": {
+        "mon": [["09:30", "17:30"]],
+        "tue": [["09:30", "17:30"]],
+        "wed": [["09:30", "17:30"]],
+        "thu": [["09:30", "17:30"]],
+        "fri": [["09:30", "17:30"]],
+        "sat": [["09:30", "17:30"]],
+        "sun": [["10:00", "16:00"]]
+      },
+      "about": "Crime by the shelf, near the station."
+    },
+    {
+      "id": "walcot-book-barn",
+      "name": "Walcot Book Barn",
+      "category": "used",
+      "lat": 51.3889,
+      "lng": -2.3595,
+      "address": "Walcot Street",
+      "tags": ["Bargains", "Vinyl", "Travel"],
+      "hours": {
+        "mon": [],
+        "tue": [],
+        "wed": [["09:30", "17:30"]],
+        "thu": [["09:30", "17:30"]],
+        "fri": [["09:30", "17:30"]],
+        "sat": [["09:30", "17:30"]],
+        "sun": [["10:00", "15:00"]]
+      },
+      "about": "A big shed of books and records. Bring a jumper in winter."
+    },
+    {
+      "id": "page-petal",
+      "name": "Page & Petal",
+      "category": "cafe",
+      "lat": 51.3903,
+      "lng": -2.357,
+      "address": "London Road",
+      "tags": ["Coffee", "Poetry"],
+      "hours": {
+        "mon": [["08:30", "16:30"]],
+        "tue": [["08:30", "16:30"]],
+        "wed": [["08:30", "16:30"]],
+        "thu": [["08:30", "16:30"]],
+        "fri": [["08:30", "16:30"]],
+        "sat": [["09:00", "16:30"]],
+        "sun": []
+      },
+      "about": "Half bookshop, half florist, with one long table in the middle."
+    },
+    {
+      "id": "little-owl-children-s-books",
+      "name": "Little Owl Children’s Books",
+      "category": "new",
+      "lat": 51.3927,
+      "lng": -2.3541,
+      "address": "Larkhall Square",
+      "tags": ["Children", "Events"],
+      "hours": {
+        "mon": [],
+        "tue": [["09:30", "17:30"]],
+        "wed": [["09:30", "17:30"]],
+        "thu": [["09:30", "17:30"]],
+        "fri": [["09:30", "17:30"]],
+        "sat": [["09:30", "17:30"]],
+        "sun": []
+      },
+      "about": "Storytime every Saturday at half past ten."
+    },
+    {
+      "id": "bear-flat-books",
+      "name": "Bear Flat Books",
+      "category": "used",
+      "lat": 51.3725,
+      "lng": -2.3655,
+      "address": "Wellsway",
+      "tags": ["Fiction", "Children"],
+      "hours": {
+        "mon": [],
+        "tue": [["10:00", "13:00"], ["14:00", "17:30"]],
+        "wed": [["10:00", "13:00"], ["14:00", "17:30"]],
+        "thu": [["10:00", "13:00"], ["14:00", "17:30"]],
+        "fri": [["10:00", "13:00"], ["14:00", "17:30"]],
+        "sat": [["09:30", "17:30"]],
+        "sun": []
+      },
+      "about": "The kind of neighbourhood shop that remembers what you bought last time."
+    },
+    {
+      "id": "the-canal-shelf",
+      "name": "The Canal Shelf",
+      "category": "cafe",
+      "lat": 51.3756,
+      "lng": -2.3512,
+      "address": "Widcombe Parade",
+      "tags": ["Coffee", "Travel"],
+      "hours": {
+        "mon": [["08:00", "16:00"]],
+        "tue": [["08:00", "16:00"]],
+        "wed": [["08:00", "16:00"]],
+        "thu": [["08:00", "16:00"]],
+        "fri": [["08:00", "16:00"]],
+        "sat": [["09:00", "17:00"]],
+        "sun": [["09:00", "17:00"]]
+      },
+      "about": "Travel writing and flat whites beside the canal."
+    }
+  ],
+  "guides": [
+    {
+      "id": "a-slow-saturday",
+      "title": "A slow Saturday",
+      "summary": "Four stops, two coffees and an empty bag to fill.",
+      "places": ["the-folded-corner", "second-chapter", "kettle-spine", "walcot-book-barn"],
+      "text": "Start at **The Folded Corner** when it opens, before the children find the reading corner.\n\n## Before lunch\n\nWalk down to **Second Chapter** and ask for something hopeful. Then sit in **Kettle & Spine** and read the first twenty pages.\n\n## After lunch\n\nFinish at **Walcot Book Barn**, which needs at least an hour.\n\n- Bring a bag\n- Bring a jumper\n- Leave the list at home"
+    },
+    {
+      "id": "books-for-children",
+      "title": "Books for children",
+      "summary": "Shops with low shelves and people who don’t mind questions.",
+      "places": ["little-owl-children-s-books", "the-folded-corner", "kettle-spine", "bear-flat-books"],
+      "text": "**Little Owl** has storytime on Saturdays. The others all have a corner where children can sit and read.\n\nMost of these get busy after school, so mornings are quieter."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Map</title>
+<meta name="description" content="A map for finding places.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app/vendor/maplibre-gl.css">
+<link rel="stylesheet" href="app/style.css">
+<script type="module" src="app/app.js"></script>
+</head>
+<body>
+<div id="map" aria-label="Map"></div>
+<div id="tools">
+  <button id="locate" class="round" aria-label="Go to my location"></button>
+</div>
+<section id="panel" data-size="half" aria-label="Places">
+  <button id="grip" aria-label="Show more of the list"></button>
+  <header id="top"></header>
+  <div id="notice" hidden></div>
+  <main id="content" tabindex="-1"></main>
+</section>
+<div id="toast" role="status"></div>
+<noscript>This map needs JavaScript.</noscript>
+</body>
+</html>

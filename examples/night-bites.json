@@ -1,0 +1,291 @@
+{
+  "name": "Night Bites",
+  "tagline": "Where to eat in Lisbon after dark",
+  "notice": "This is a sample map. The kitchens are made up.",
+  "about": "Night Bites is one of the two sample maps that come with Field Guide. It shows how the same app looks with another subject, other words and opening hours that run past midnight. Every kitchen on it is invented.",
+  "contact": "hello@example.com",
+  "words": {
+    "place": "kitchen",
+    "places": "kitchens"
+  },
+  "look": {
+    "color": "#d9480f",
+    "font": "rounded"
+  },
+  "timezone": "Europe/Lisbon",
+  "holidays": ["2027-01-01", "2027-03-26", "2027-04-25", "2027-05-01", "2027-06-10", "2027-12-25"],
+  "categories": [
+    {
+      "id": "grill",
+      "name": "Grill",
+      "plural": "Grills",
+      "icon": "utensils",
+      "color": "#b42318"
+    },
+    {
+      "id": "soup",
+      "name": "Soup kitchen",
+      "plural": "Soups",
+      "icon": "soup",
+      "color": "#9a6700"
+    },
+    {
+      "id": "fish",
+      "name": "Fish counter",
+      "plural": "Fish",
+      "icon": "fish",
+      "color": "#1668b5"
+    },
+    {
+      "id": "sweet",
+      "name": "Something sweet",
+      "plural": "Sweet",
+      "icon": "ice-cream-cone",
+      "color": "#a61e6b"
+    },
+    {
+      "id": "bar",
+      "name": "Bar with food",
+      "plural": "Bars",
+      "icon": "wine",
+      "color": "#5b35c9"
+    }
+  ],
+  "areas": [
+    {
+      "id": "baixa",
+      "name": "Baixa and Chiado",
+      "box": [-9.144, 38.706, -9.134, 38.716]
+    },
+    {
+      "id": "bairro-alto",
+      "name": "Bairro Alto",
+      "box": [-9.153, 38.706, -9.144, 38.718]
+    },
+    {
+      "id": "alfama",
+      "name": "Alfama",
+      "box": [-9.134, 38.708, -9.122, 38.718]
+    }
+  ],
+  "places": [
+    {
+      "id": "brasa-tardia",
+      "name": "Brasa Tardia",
+      "category": "grill",
+      "lat": 38.7129,
+      "lng": -9.1452,
+      "address": "Rua da Rosa",
+      "tags": ["Open late", "Outside tables"],
+      "hours": {
+        "mon": [],
+        "tue": [],
+        "wed": [["19:00", "02:00"]],
+        "thu": [["19:00", "02:00"]],
+        "fri": [["19:00", "04:00"]],
+        "sat": [["19:00", "04:00"]],
+        "sun": [["19:00", "00:00"]]
+      },
+      "about": "Charcoal, smoke and a queue that moves quickly."
+    },
+    {
+      "id": "caldo-azul",
+      "name": "Caldo Azul",
+      "category": "soup",
+      "lat": 38.7112,
+      "lng": -9.1378,
+      "address": "Rua dos Correeiros",
+      "tags": ["Vegetarian", "Under €10"],
+      "hours": {
+        "mon": [["12:00", "15:00"], ["19:00", "01:00"]],
+        "tue": [["12:00", "15:00"], ["19:00", "01:00"]],
+        "wed": [["12:00", "15:00"], ["19:00", "01:00"]],
+        "thu": [["12:00", "15:00"], ["19:00", "01:00"]],
+        "fri": [["12:00", "15:00"], ["19:00", "01:00"]],
+        "sat": [["19:00", "03:00"]],
+        "sun": []
+      },
+      "about": "Six soups a night, and bread until it runs out."
+    },
+    {
+      "id": "balcao-da-mare",
+      "name": "Balcão da Maré",
+      "category": "fish",
+      "lat": 38.7077,
+      "lng": -9.1423,
+      "address": "Rua do Alecrim",
+      "tags": ["Seafood", "Counter seats"],
+      "hours": {
+        "mon": [],
+        "tue": [["18:30", "00:30"]],
+        "wed": [["18:30", "00:30"]],
+        "thu": [["18:30", "00:30"]],
+        "fri": [["18:30", "01:30"]],
+        "sat": [["18:30", "01:30"]],
+        "sun": []
+      },
+      "about": "Ten stools around one very good fish cook."
+    },
+    {
+      "id": "acucar-as-onze",
+      "name": "Açúcar às Onze",
+      "category": "sweet",
+      "lat": 38.7139,
+      "lng": -9.1405,
+      "address": "Largo do Carmo",
+      "tags": ["Vegetarian", "Under €10", "Open late"],
+      "hours": {
+        "mon": [["20:00", "02:00"]],
+        "tue": [["20:00", "02:00"]],
+        "wed": [["20:00", "02:00"]],
+        "thu": [["20:00", "02:00"]],
+        "fri": [["20:00", "02:00"]],
+        "sat": [["20:00", "04:00"]],
+        "sun": [["20:00", "02:00"]]
+      },
+      "about": "Warm custard tarts from eleven o’clock."
+    },
+    {
+      "id": "lua-de-papel",
+      "name": "Lua de Papel",
+      "category": "bar",
+      "lat": 38.7145,
+      "lng": -9.1467,
+      "address": "Rua do Norte",
+      "tags": ["Open late", "Live music"],
+      "hours": {
+        "mon": [],
+        "tue": [],
+        "wed": [],
+        "thu": [["21:00", "03:00"]],
+        "fri": [["21:00", "04:00"]],
+        "sat": [["21:00", "04:00"]],
+        "sun": []
+      },
+      "about": "Small plates, paper lanterns and a piano that is nearly in tune."
+    },
+    {
+      "id": "forno-24",
+      "name": "Forno 24",
+      "category": "grill",
+      "lat": 38.7146,
+      "lng": -9.1391,
+      "address": "Rossio",
+      "tags": ["Open late", "Under €10"],
+      "hours": {
+        "mon": [["00:00", "24:00"]],
+        "tue": [["00:00", "24:00"]],
+        "wed": [["00:00", "24:00"]],
+        "thu": [["00:00", "24:00"]],
+        "fri": [["00:00", "24:00"]],
+        "sat": [["00:00", "24:00"]],
+        "sun": [["00:00", "24:00"]]
+      },
+      "about": "Toasted sandwiches at any hour."
+    },
+    {
+      "id": "sopa-da-avo-lina",
+      "name": "Sopa da Avó Lina",
+      "category": "soup",
+      "lat": 38.7116,
+      "lng": -9.1296,
+      "address": "Rua de São Miguel",
+      "tags": ["Under €10", "Counter seats"],
+      "hours": {
+        "mon": [["18:00", "00:00"]],
+        "tue": [["18:00", "00:00"]],
+        "wed": [["18:00", "00:00"]],
+        "thu": [["18:00", "00:00"]],
+        "fri": [["18:00", "00:00"]],
+        "sat": [],
+        "sun": []
+      },
+      "about": "One pot, one table and no menu."
+    },
+    {
+      "id": "peixe-prosa",
+      "name": "Peixe & Prosa",
+      "category": "fish",
+      "lat": 38.7128,
+      "lng": -9.1282,
+      "address": "Beco do Carneiro",
+      "tags": ["Seafood", "Live music"],
+      "hours": {
+        "mon": [],
+        "tue": [],
+        "wed": [["19:30", "01:00"]],
+        "thu": [["19:30", "01:00"]],
+        "fri": [["19:30", "02:00"]],
+        "sat": [["19:30", "02:00"]],
+        "sun": []
+      },
+      "about": "Grilled sardines, and someone usually sings."
+    },
+    {
+      "id": "miradouro-doce",
+      "name": "Miradouro Doce",
+      "category": "sweet",
+      "lat": 38.7134,
+      "lng": -9.1306,
+      "address": "Largo das Portas do Sol",
+      "tags": ["Outside tables", "Vegetarian"],
+      "hours": {
+        "mon": [["17:00", "23:30"]],
+        "tue": [["17:00", "23:30"]],
+        "wed": [["17:00", "23:30"]],
+        "thu": [["17:00", "23:30"]],
+        "fri": [["17:00", "23:30"]],
+        "sat": [["15:00", "01:00"]],
+        "sun": [["15:00", "23:30"]]
+      },
+      "about": "Ice cream with the best view on this map."
+    },
+    {
+      "id": "taberna-do-eco",
+      "name": "Taberna do Eco",
+      "category": "bar",
+      "lat": 38.7153,
+      "lng": -9.1277,
+      "address": "Rua do Salvador",
+      "tags": ["Counter seats", "Vegetarian"],
+      "hours": {
+        "mon": [],
+        "tue": [["18:00", "01:00"]],
+        "wed": [["18:00", "01:00"]],
+        "thu": [["18:00", "01:00"]],
+        "fri": [["18:00", "02:00"]],
+        "sat": [["18:00", "02:00"]],
+        "sun": []
+      },
+      "about": "Wine by the glass and whatever was good at the market."
+    },
+    {
+      "id": "carvao-limao",
+      "name": "Carvão & Limão",
+      "category": "grill",
+      "lat": 38.7098,
+      "lng": -9.1465,
+      "address": "Rua da Atalaia",
+      "tags": ["Outside tables"],
+      "hours": {
+        "mon": [["18:30", "00:00"]],
+        "tue": [["18:30", "00:00"]],
+        "wed": [["18:30", "00:00"]],
+        "thu": [["18:30", "00:00"]],
+        "fri": [["18:30", "00:00"]],
+        "sat": [["18:30", "01:00"]],
+        "sun": []
+      },
+      "about": "Chicken, lemon and a lot of napkins."
+    }
+  ],
+  "guides": [
+    {
+      "id": "after-the-last-tram",
+      "title": "After the last tram",
+      "summary": "Three places that still cook at two in the morning.",
+      "places": ["brasa-tardia", "forno-24", "acucar-as-onze"],
+      "text": "Fridays are best, when **Brasa Tardia** keeps the coals going until four.\n\n- **Forno 24** never closes\n- **Açúcar às Onze** is worth the walk uphill"
+    }
+  ]
+}

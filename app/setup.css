@@ -1,0 +1,48 @@
+/* The setup page. It builds on style.css. */
+.setup { display: grid; grid-template: "head head head" auto "steps form side" minmax(0, 1fr) / 190px minmax(340px, 460px) minmax(0, 1fr); height: 100dvh; background: var(--bg); }
+#head { grid-area: head; display: flex; align-items: center; gap: 12px; padding: 10px 18px; border-bottom: 1px solid var(--line); }
+#head a { font-size: 19px; font-weight: 750; color: inherit; text-decoration: none; }
+#saved { color: var(--dim); font-size: 14px; }
+#steps { grid-area: steps; display: flex; flex-direction: column; gap: 4px; padding: 16px 10px; overflow: auto; border-right: 1px solid var(--line); }
+#steps button { min-height: 42px; padding: 0 12px; border-radius: 9px; text-align: left; white-space: nowrap; }
+#steps button[aria-current] { background: var(--brand); color: var(--on-brand); font-weight: 650; }
+#form { grid-area: form; overflow-y: auto; padding: 20px 20px 60px; outline: none; }
+#form > * + * { margin-top: 16px; }
+#side { grid-area: side; position: relative; border-left: 1px solid var(--line); background: var(--soft); }
+#preview, #editmap { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+#preview[hidden], #editmap[hidden] { display: none; }
+#form input, #form select, #form textarea { width: 100%; min-height: 44px; padding: 9px 12px; font-weight: 400; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); }
+#form input[type=color] { padding: 4px; width: 64px; }
+#form input[type=checkbox] { width: 22px; min-height: 22px; accent-color: var(--brand); flex: none; }
+#form label > small { font-weight: 400; color: var(--dim); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.check { display: flex; align-items: flex-start; gap: 12px; }
+.check small { display: block; font-weight: 400; color: var(--dim); }
+.box { border: 1.5px solid var(--line); border-radius: var(--radius); padding: 14px; display: grid; gap: 12px; }
+.line { display: flex; align-items: center; gap: 10px; }
+.line > input:not([type=color]) { flex: 1; }
+.items { border: 1.5px solid var(--line); border-radius: var(--radius); max-height: 46vh; overflow: auto; }
+.items button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 12px; text-align: left; }
+.items button + button { border-top: 1px solid var(--line); }
+.items button:hover { background: var(--soft); }
+.items .badge { width: 32px; height: 32px; }
+.icons { display: flex; flex-wrap: wrap; gap: 6px; }
+.icons button { width: 40px; height: 40px; border-radius: 8px; background: var(--soft); display: grid; place-items: center; }
+.icons button[aria-pressed=true] { background: var(--c); color: var(--on-c); }
+.hoursgrid { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; align-items: center; }
+.tip { padding: 10px 14px; border-radius: 10px; background: var(--soft); font-size: 15px; }
+.warn { padding: 10px 14px; border-radius: 10px; background: light-dark(#fff1e6, #3a2a1c); font-size: 15px; }
+.warn ul { padding-left: 18px; }
+#form ol { padding-left: 22px; margin-bottom: 0; }
+#form li + li { margin-top: 6px; }
+.file { display: inline-flex; position: relative; }
+.file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.file:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+.areabox { border: 2px solid var(--brand); background: color-mix(in srgb, var(--brand) 12%, transparent); }
+@media (max-width: 1050px) {
+  .setup { grid-template: "head" auto "steps" auto "form" minmax(0, 1fr) "side" 42dvh / 100%; }
+  #steps { flex-direction: row; padding: 8px 12px; border-right: 0; border-bottom: 1px solid var(--line); }
+  #side { border-left: 0; border-top: 1px solid var(--line); }
+  #saved { display: none; }
+  #head a { flex: 1; }
+}
